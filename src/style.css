@@ -38,16 +38,15 @@ select {
   font-size: 1rem;
   background: #1f2937;
   color: #d5d4d8;
-  appearance: base-select;
+  appearance: none;
   border-radius: 6px;
   border: 1px solid #d1d5db;
   cursor: pointer;
   outline: none;
   font-size: 1rem;
-}
-
-select::picker-icon {
-  content: url("/dropdown-icon.png");
+  background-image: url("/dropdown-icon.png");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 1rem) 50%;
 }
 
 button {
@@ -71,6 +70,7 @@ button {
   flex: 1;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
 }
 
 .color-column > div {

@@ -21,6 +21,13 @@ function renderError() {
   colorSchemeEl.innerHTML = `<p style="color:#f87171;padding:16px">Failed to load color scheme. Please try again.</p>`;
 }
 
+colorSchemeEl.addEventListener("click", (e) => {
+  const column = e.target.closest(".color-column");
+  if (!column) return;
+  const color = column.querySelector("p").textContent;
+  navigator.clipboard.writeText(color);
+});
+
 fetch(baseURL + "?hex=000000&mode=monochrome")
   .then((res) => res.json())
   .then((data) => {
